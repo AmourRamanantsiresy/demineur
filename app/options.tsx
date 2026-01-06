@@ -1,5 +1,6 @@
 import "@/global.css";
 import { Level, useOptionsStore } from "@/store/options-store";
+import { store } from "@/utilities/storage";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import Slider from "@react-native-community/slider";
 import { useRouter } from "expo-router";
@@ -47,7 +48,8 @@ const Options = () => {
 
   const handlePressSaveButton = () => {
     setState(volumeState, levels[levelState], vibrateOnLoseState);
-    router.back();
+    store.settings({volume: volumeState, level: levels[levelState], vibrateOnLose: vibrateOnLose})
+    .then(() => router.back());
   };
 
   const handleChangeVolumeState = (increase: boolean) => () => {

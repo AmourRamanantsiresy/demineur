@@ -1,7 +1,14 @@
-import { Redirect } from "expo-router";
+import { useLoadSetting } from "@/hooks/use-load-settings";
+import { Text, View } from "react-native";
 
 const Index = () => {
-  return <Redirect href="/home" />;
+  useLoadSetting();
+
+  return (
+    <View className="flex justify-center items-center">
+      <Text>loading ...</Text>
+    </View>
+  );
 };
 
 export default Index;

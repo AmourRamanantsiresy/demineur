@@ -12,6 +12,8 @@ interface State {
   vibrateOnLose: boolean;
 }
 
+export type TOptions = State
+
 interface Actions {
   setState: (volume: number, level: Level, vibrateOnLose: boolean) => void;
 }
