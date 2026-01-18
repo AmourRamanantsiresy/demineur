@@ -1,17 +1,26 @@
 import { Box } from "@/components/box";
+import { useDb } from "@/hooks/use-db";
+import { useGameStateStore } from "@/store/game-state-store";
 import { useOptionsStore } from "@/store/options-store";
 import { createMinesweeperBoard } from "@/utilities/create-board-values";
 import { revealEmptyZone } from "@/utilities/reveal-empty-zone";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Pressable, ScrollView, Text, Vibration, View } from "react-native";
 import { indexStyles } from "../styles/index-styles";
 
 const Game = () => {
   const { level, vibrateOnLose } = useOptionsStore();
   const boardValue = createMinesweeperBoard(level.cellWidth, level.bombs);
+  const { saveGameState, isLoading } = useDb();
+  const { gameState } = useGameStateStore();
 
   const [board, setBoard] = useState(boardValue);
   const [isGameOver, setIsGameOver] = useState(false);
+
+  // set the saved game state to the current game
+  useEffect(() => {
+    if (gameState) setBoard(gameState);
+  }, [gameState]);
 
   const handlePress = (index1: number, index2: number) => {
     const tempBoard = board.slice();
@@ -21,6 +30,8 @@ const Game = () => {
       setIsGameOver(true);
       vibrateOnLose && Vibration.vibrate(200);
       return;
+    } else {
+      saveGameState(board);
     }
 
     if (!currentValue.isOpen && currentValue.value === 0) {
@@ -42,6 +53,7 @@ const Game = () => {
 
   return (
     <View>
+      {isLoading && <Text>Save state in sqlite</Text>}
       <ScrollView horizontal className="h-[70%]">
         <ScrollView className="mx-[20]">
           <View className="my-[20]">

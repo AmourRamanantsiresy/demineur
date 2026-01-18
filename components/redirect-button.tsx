@@ -5,15 +5,32 @@ import { Pressable, Text } from "react-native";
 
 interface RedirectButtonProps {
   title: string;
-  href: LinkProps["href"];
+  href?: LinkProps["href"];
+  onPress?: () => void;
 }
 
-export const RedirectButton: FC<RedirectButtonProps> = ({ href, title }) => {
+interface RedirectButtonBase {
+  title: string;
+  onPress?: () => void;
+}
+
+export const RedirectButton: FC<RedirectButtonProps> = (props) => {
+  const { href, title, onPress } = props;
+
+  if (href)
+    return (
+      <Link href={href} asChild>
+        <RedirectButtonBase title={title} onPress={onPress} />
+      </Link>
+    );
+
+  return <RedirectButtonBase title={title} onPress={onPress} />;
+};
+
+const RedirectButtonBase: FC<RedirectButtonBase> = ({ title, onPress }) => {
   return (
-    <Link href={href} asChild>
-      <Pressable style={buttonStyle.container}>
-        <Text style={buttonStyle.text}>{title}</Text>
-      </Pressable>
-    </Link>
+    <Pressable style={buttonStyle.container} onPress={onPress}>
+      <Text style={buttonStyle.text}>{title}</Text>
+    </Pressable>
   );
 };
