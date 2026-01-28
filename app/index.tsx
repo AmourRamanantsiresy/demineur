@@ -1,12 +1,10 @@
-import { useLoadSetting } from "@/hooks/use-load-settings";
-import { Text, View } from "react-native";
+import { Redirect } from "expo-router";
+import { View } from "react-native";
 
 const Index = () => {
-  useLoadSetting();
-
   return (
     <View className="flex justify-center items-center">
-      <Text>loading ...</Text>
+      <Redirect href="/sign-in" />
     </View>
   );
 };
